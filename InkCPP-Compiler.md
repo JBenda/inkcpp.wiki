@@ -6,6 +6,6 @@ All the compiler code is organized into the inkcpp_compiler project which compil
 
 The compiler depends on [json.hpp](https://github.com/nlohmann/json) which is included in the project as a standalone .hpp file. This dependency is *not* included in the runtime, as the runtime only needs the final binary file outputted by the compiler.
 
-[[Structure of a InkCPP Binary File]]
+[[Structure of an InkCPP Binary File]]
 
 [[InkCPP Commands]]
