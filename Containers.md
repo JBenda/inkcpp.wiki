@@ -1,18 +1,35 @@
 **Containers** are an organization unit used by Inkle's compiled JSON format. You should read [their documentation on containers](https://github.com/inkle/ink/blob/master/Documentation/ink_JSON_runtime_format.md#containers) first before tackling this document. InkCPP preserves the concept of containers from InkJSON but without their hierarchical structure.
 
-# Motivation
+# Containers in InkJSON
 
-TODO: Simplify this. We're just re-explaining what we explain below.
+Containers are a hierarchical organizational grouping of instructions in InkJSON. If you are familiar with the Ink language, but not their compiled JSON format, you won't have heard of this concept before. They are used to group instructions, provide labels for jumps, and track visit counts.
 
-InkCPP preserves the concept of containers from InkJSON because the ink runtime expects to be able to ask, for a given container, how many times it has been visited via the ``visits`` command (``turns`` is similar).
+Each InkJSON file starts with a root container, of which every other container is some descendant.
 
-One way to preserve this would be to simply insert a new, InkCPP exclusive ``START_CONTAINER_MARKER`` command at the beginning of each container which incremented its visit count. Unfortunately, the Ink runtime counts not just entering a container as a visit, but also jumping anywhere inside a container. Such a jump would skip right over the ``START_CONTAINER_MARKER`` command.
+Each container has:
+* **Flags**, which describe how and if they should track visit and turn counts when they are entered.
+* **Instructions** which are executed sequentially in the containe
+* **Inline child containers** intermixed with their instructions. They are entered and executed in the course of executing the container
+* (Optionally) **A name** to identify it in jump commands
+* (Optionally) **Named children**, which are child containers that are not automatically executed but are named, and thus can be used in jumps in this container.
 
-We could compensate for that by scanning all commands from the start of the jump to the jump's destination and test for START_CONTAINER commands, but since each InkCPP command has a different size (depending on its arguments), this would involve quite a bit of logic that would need to be updated anytime the command sizes update, and it's also just a lot of iteration in general for what should be a fast command.
+# Containers in InkCPP
 
-InkCPP compromises with two approaches. One is with new ``START_CONTAINER_MARKER`` and ``END_CONTAINER_MARKER`` commands. The former increments the visit count for the container and the last visited turn count, the latter does some bookkeeping to keep track of which containers we're currently in (and executes a DONE command if we are actually no longer in a container).
+InkCPP almost entirely eliminates the concept of containers when compiling InkJSON into InkBIN. The instructions from all containers are amalgamated into one big, sequential instruction block with extra jumps inserted to simulate the flow behaviour of the original container structure.
 
-For jumps, the InkCPP consults the "Container Map" stored in the compiled InkCPP binary file. This data structure maps each container to a start and end point in the instruction block. A jump can thus iterate this map in order, starting from the current instruction pointer all the way to the destination, and quickly discover which containers it is leaving and entering and update their visit counts accordingly.
+However, features like visit counting and user requested jumps to containers by name require some information about the original container structure in order to function. We need to somehow still know
+
+1. Which containers we are currently in (stored in a container ID stack where the top element is the deepest container we are currently executing)
+2. What containers we are entering and exiting anytime we jump, and
+3. Where in the instruction block each container starts
+
+These are accomplished with three features:
+
+1. Surrounding each container's instructions with a `START_CONTAINER_MARKER` instruction and a `END_CONTAINER_MARKER` instruction.
+2. Storing a Container Index Map which marks the start and end instruction offsets of each container, and
+3. Storing a Container Hash Map which maps the hashes of each container's fully resolved name to the offset of their first instruction
+
+See the [[InkBIN File Structure]] for more information on where these are in the compiled InkBin file. For more information on the structures themselves, keep reading here.
 
 # Compiling a JSON Container to Binary 
 
