@@ -32,8 +32,7 @@ Soon this block will also include the version number of the InkCPP Compiler.
 First String\0
 Second String\0
 ...
-Final String\0
-\0
+Final String\0\0
 ```
 
 The string list is a series of null-terminated strings. Each corresponds to a unique string in the JSON input file. If a string is used multiple times in the JSON file, it is only stored once in the string table. Commands printing or loading strings will reference their location in this string list (see [[Commands|InkCPP-Commands]]).
@@ -81,16 +80,20 @@ A four-byte unsigned 0 is signifies the end of the container hash map.
 
 ## Instructions
 
+See the [[Commands page|InkCPP-Commands]] or [command.h](https://github.com/brwarner/inkcpp/blob/master/shared/private/command.h). for a full list of InkCPP commands.
+
+```
+LIST OF:
+    ubyte CommandIndex;
+    ubyte CommandFlag;
+    (optional arguments depending on command)
+```
+
 A series of instructions. The first instruction represents the start of the ink file. 
 
 The exact size of each instruction depends on the instruction itself. However, every instruction starts with the same two bytes.
 
-```
-ubyte CommandIndex;
-ubyte CommandFlag;
-```
-
-The first byte is the command type. See [command.h](https://github.com/brwarner/inkcpp/blob/master/shared/private/command.h).
+The first byte is the command type corresponding to the Command enum in [command.h](https://github.com/brwarner/inkcpp/blob/master/shared/private/command.h).
 
 The second byte is a command flag which may modify the behavior of the command. Most commands have no flags, so this is just 0. See ``CommandFlag`` in [command.h](https://github.com/brwarner/inkcpp/blob/master/shared/private/command.h) for the full list of flags. 
 
