@@ -28,6 +28,14 @@ Soon this block will also include the version number of the InkCPP Compiler.
 
 ## The String List
 
+```
+First String\0
+Second String\0
+...
+Final String\0
+\0
+```
+
 The string list is a series of null-terminated strings. Each corresponds to a unique string in the JSON input file. If a string is used multiple times in the JSON file, it is only stored once in the string table. Commands printing or loading strings will reference their location in this string list (see [[Commands|InkCPP-Commands]]).
 
 The final string in the table ends with two null bytes instead of one, signalling the end of the string list.
