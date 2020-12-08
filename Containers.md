@@ -77,3 +77,5 @@ In order to implement the ``VISITS`` command, we not only need to record how man
 This is accomplished with the container map, a [[data block in the InkCPP Binary File|Structure-of-an-InkCPP-Binary-File#container-map]]. For each container, it stores the offset of its first instruction and last instruction. These markers are sorted by instruction offset. To find out what containers you are entering and exiting as a result of a jump, you simply iterate this map starting from the current instruction pointer to the destination and mark visits appropriately.
 
 This algorithm is implemented in ``runner_impl::jump`` in [runner_impl.cpp](https://github.com/brwarner/inkcpp/blob/master/inkcpp/runner_impl.cpp).
+
+For more details on how the container map is stored, see the [[relevant section|Structure-of-an-InkCPP-Binary-File#container-map]] in the Ink CPP Binary File structure document.
