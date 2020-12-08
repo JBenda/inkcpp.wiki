@@ -2,6 +2,8 @@
 
 # Motivation
 
+TODO: Simplify this. We're just re-explaining what we explain below.
+
 InkCPP preserves the concept of containers from InkJSON because the ink runtime expects to be able to ask, for a given container, how many times it has been visited via the ``visits`` command (``turns`` is similar).
 
 One way to preserve this would be to simply insert a new, InkCPP exclusive ``START_CONTAINER_MARKER`` command at the beginning of each container which incremented its visit count. Unfortunately, the Ink runtime counts not just entering a container as a visit, but also jumping anywhere inside a container. Such a jump would skip right over the ``START_CONTAINER_MARKER`` command.
