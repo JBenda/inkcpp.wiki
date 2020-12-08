@@ -11,6 +11,19 @@ In this document,
 
 **WARNING:** As mentioned in the [[Compiler documentation|InkCPP-Compiler]], there is currently no handling for endianness in the compiled data. You have to compile and run InkCPP on machines of matching endianness.
 
+# Table of Contents
+
+- [Value Commands](#value-commands)
+- [Divert Commands](#divert-commands)
+- [Variable Definitions](#variable-definitions)
+- [Evaluation Stack](#evaluation-stack)
+- [String Stack](#string-stack)
+- [Choice Commands](#choice-commands)
+- [Binary Operators](#binary-operators)
+- [Unary Operators](#unary-operators)
+- [Container Tracking](#container-tracking)
+- [Other Commands](#other-commands)
+
 # Value Commands
 
 Value commands out data. If the runner is in evaluation mode (see [[START_EVAL|InkCPP-Commands#START_EVAL]]), then the value is pushed onto the evaluation stack. Otherwise, it's pushed into the output stream.
@@ -232,7 +245,7 @@ Creates a new choice that leads to the given offset in the instruction data.
 * `CHOICE_HAS_CHOICE_ONLY_CONTENT`: If set, pop the top value of the evaluation stack and add it to the choice text
 * `CHOICE_IS_INVISIBLE_DEFAULT`: Does something I haven't implemented yet. **TODO**
 
-## Binary Operators
+# Binary Operators
 
 All the following commands are binary operators and function in the exact same way. They pop the first two values off the top of the evaluation stack, run their operator on those two values, and push the result to the top of the evaluation stack.
 
