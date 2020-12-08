@@ -65,3 +65,5 @@ This dependency is *not* included in the InkCPP runtime, as the runtime only nee
 [[Structure of an InkCPP Binary File]]
 
 [[InkCPP Commands]]
+
+[[Container Handling in InkCPP|Containers]]
