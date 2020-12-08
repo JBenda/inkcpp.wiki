@@ -32,7 +32,7 @@ The string list is a series of null-terminated strings. Each corresponds to a un
 
 The final string in the table ends with two null bytes instead of one, signalling the end of the string list.
 
-# Container Instruction Map
+## Container Instruction Map
 
 See the [[relevant section|Container-Metadata#Container Map]] of the [[Container Metadata|Container-Metadata]] document.
 
@@ -54,7 +54,7 @@ Again, check out the [[Container Metadata|Container-Metadata]] document to bette
 
 A four-byte unsigned 0 is marks the end of the container map.
 
-# Container Hash Map
+## Container Hash Map
 
 ```
 LIST OF
@@ -71,7 +71,7 @@ The map is a series of pairs. The first element of each pair is a 4-byte unsigne
 
 A four-byte unsigned 0 is signifies the end of the container hash map.
 
-# Instructions
+## Instructions
 
 A series of instructions. The first instruction represents the start of the ink file. 
 
