@@ -85,7 +85,7 @@ A series of instructions. The first instruction represents the start of the ink 
 
 The exact size of each instruction depends on the instruction itself. However, every instruction starts with the same two bytes.
 
-``
+```
 ubyte CommandIndex;
 ubyte CommandFlag;
 ```
