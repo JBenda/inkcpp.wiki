@@ -26,7 +26,7 @@ However, features like visit counting and user requested jumps to containers by 
 These are accomplished with three features:
 
 1. Surrounding each container's instructions with a `START_CONTAINER_MARKER` instruction and a `END_CONTAINER_MARKER` instruction.
-2. Storing a Container Index Map which marks the start and end instruction offsets of each container, and
+2. Storing a Container Instruction Map which marks the start and end instruction offsets of each container, and
 3. Storing a Container Hash Map which maps the hashes of each container's fully resolved name to the offset of their first instruction
 
 See the [[InkBIN File Structure]] for more information on where these are in the compiled InkBin file. For more information on the structures themselves, keep reading here.
@@ -89,7 +89,7 @@ The special ``DIVERT_IS_FALLTHROUGH`` flag just records the position of the curr
 
 **WARNING:** There may be another reason I added this that I can't figure out because I have honestly forgotten and it's a bit complicated. But those seem to be the only two places the ``_is_falling`` boolean in ``runner_impl`` is referenced in code.
 
-# The Container Map
+# The Container Instruction Map
 
 In order to implement the ``VISITS`` command, we not only need to record how many times each container is visited, but also the current container. This is partly accomplished using the ``START_CONTAINER_MARKER`` and ``END_CONTAINER_MARKER`` commands, but Ink considers *any* entry into a container, even if it's jumping into one of its children from a completely different container, to be a visit. We need to be able to figure out which containers we are leaving and entering anytime we make a jump.
 
