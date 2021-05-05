@@ -39,6 +39,39 @@ The string list is a series of null-terminated strings. Each corresponds to a un
 
 The final string in the table ends with two null bytes instead of one, signalling the end of the string list.
 
+## List definitions
+
+```
+list_flag firstFlagOfFirstList;
+char[] flag name\0;
+list_flag secondFlagOfFirstList;
+char[] flag name\0;
+...
+list_flag lastFlagOfFirstList;
+char[] flag name\0;
+list_flag firstFlagOfSecondList;
+char[] flag name\0;
+...
+list_flag lastFlagOfLastList;
+char[] flag name\0;
+null_flag
+```
+
+Defines all lists and flags.  A list flag entry contains a list id and the value of the flag.
+The flags are sorted in increasing order grouped by the list id;
+
+## The Lists list
+
+```
+flag flag flag null_flag
+flag flag null_flag
+...
+flag flag nul_flag null_flag
+```
+The List list is a series of null_flag terminated entry lists.Each corresponds to a unique list in the JSON input.
+If a list is referenced multiple times in the JSON file, it is multiple times stored in the list list, because the lists are
+not named. Commands working with lists will refernce them by there offset in the list list (see [[InkCPP-Commands|InkCPP-Commands]]). When a list of length 0 is enounterd, the list parsing stops.
+
 ## Container Instruction Map
 
 See the [[relevant section|Container-Metadata#Container Map]] of the [[Container Metadata|Container-Metadata]] document.

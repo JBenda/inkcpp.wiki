@@ -46,6 +46,18 @@ Pushes the given integer value.
 
 Pushes the given floating point number.
 
+## LIST
+
+`LIST uint offset`
+
+Pushes list at given offset in the file's list_table (0 being the start of the list_table).
+
+## LIST_FLAG
+
+`LIST_FLAG list_flag value`
+
+Pushes the given list flag value.
+
 ## DIVERT_VAL
 
 ``DIVERT_VAL uint offset``
@@ -265,6 +277,7 @@ AND
 OR
 MIN
 MAX
+HAS
 ```
 
 # Unary Operators
@@ -274,6 +287,12 @@ Like binary operators, except they only pop one value off the evaluation stack t
 ```
 NOT
 NEGATE
+LIST_COUNT
+LIST_MIN
+LIST_MAX
+lrnd
+LIST_ALL
+LIST_INVERT
 ```
 
 # Container Tracking
