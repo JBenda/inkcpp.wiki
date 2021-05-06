@@ -277,7 +277,9 @@ AND
 OR
 MIN
 MAX
-HAS
+?
+!?
+L^
 ```
 
 # Unary Operators
