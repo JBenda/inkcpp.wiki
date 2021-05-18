@@ -125,6 +125,9 @@ Jumps back to where the tunnel was originally started from.
 
 Same as TUNNEL and TUNNEL_RETURN except output is handled a bit differently.
 
+**Flags**
+* `FUNCTION_TO_VARIABLE`: The function address is stored in a variable with the given hash
+
 **TODO: Document this? I think it wasn't even documented in the Ink runtime but I had to reverse engineer what was going on.**
 
 ## DONE

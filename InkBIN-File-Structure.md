@@ -43,6 +43,7 @@ The final string in the table ends with two null bytes instead of one, signallin
 
 ```
 list_flag firstFlagOfFirstList;
+char[] first list name\0;
 char[] flag name\0;
 list_flag secondFlagOfFirstList;
 char[] flag name\0;
@@ -50,6 +51,7 @@ char[] flag name\0;
 list_flag lastFlagOfFirstList;
 char[] flag name\0;
 list_flag firstFlagOfSecondList;
+char[] second list name\0;
 char[] flag name\0;
 ...
 list_flag lastFlagOfLastList;
