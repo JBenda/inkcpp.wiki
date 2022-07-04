@@ -54,6 +54,21 @@ contains folder structure to include inkcpp in a Unreal project.
 
 ## cmake example ##
 
+```bash
+tree
+|- test.ink
+|- main.cpp
+|- CMakeListst.txt
+inklecat -j test.ink
+mkdir build; cd build
+cmake .. -DCMAKE_PREFIX_PATH=<path-to-install-directory> -DCMAKE_BUILD_TYPE=Release
+cmake --build . --config Release
+cd ..
+./build/main
+```
+
+Path for the executable may depends on your build system.
+
 **test.ink**
 ```ink
 EXTERNAL my_ink_function(a,b)
@@ -78,12 +93,6 @@ find_package(inkcpp CONFIG REQUIRED)
 add_executable(main main.cpp)
 set_property(TARGET main PROPERTY CXX_STANDARD 17)
 target_link_libraries(main inkcpp inkcpp_compiler)
-```
-
-```bash
-mkdir build; cd build
-cmake .. -DCMAKE_PREFIX_PATH=<path-to-install-directory>
-cmake --build .
 ```
 
 **main.cpp**
