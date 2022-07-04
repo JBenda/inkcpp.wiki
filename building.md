@@ -4,23 +4,29 @@ The project uses cmake and can therefore be build with
 
 ```
 mkdir build
+mkdir install
 cd build
-cmake ..
-cmake --build .
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../install
+cmake --build . --config Release
+cmake --install . --component <component-name e.g. lib>
 ```
 
 After this you can use `cpack` to create zip-archives for the different components of that project.
 It is also possible to install a component with `cmake --install . --component <component-name e.g. lib>`
 
+If you are interested in a debug build von inkcpp you can set `-DCMAKE_BUILD_TYPE=Debug` instead, and build with `cmake --build . --config Debug` which will produce the debug version.
+
 The components are:
 
-`lib`:
-: contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
-  this component supports cmake `find_package` command, for a example see [[#cmake-example|this example]].
-`cl`:
-: contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.
-`unreal`:
-: contains folder structure to include inkcpp in a Unreal project
+<dl>
+<dt>`lib`</dt>
+<dd>contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
+  this component supports cmake `find_package` command, for a example see [this example](#cmake-example).</dd>
+<dt>`cl`</dt>
+<dd>contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.</dd>
+<dt>`unreal`</dt>
+<dd>contains folder structure to include inkcpp in a Unreal project.</dd>
+<dl>
 
 ## cmake example ##
 
@@ -48,6 +54,12 @@ find_package(inkcpp CONFIG REQUIRED)
 add_executable(main main.cpp)
 set_property(TARGET main PROPERTY CXX_STANDARD 17)
 target_link_libraries(main inkcpp inkcpp_compiler)
+```
+
+```bash
+mkdir build; cd build
+cmake .. -DCMAKE_PREFIX_PATH=<path-to-install-directory>
+cmake --build .
 ```
 
 **main.cpp**

@@ -40,6 +40,12 @@ Pushes the string at the given offset in the file's string table (0 being the st
 
 Pushes the given integer value.
 
+## BOOL
+
+`BOOL int value`
+
+pushes a given boolean value (0 for false, 1 for true).
+
 ## FLOAT
 
 ``FLOAT float value``
@@ -201,6 +207,13 @@ Duplicates the top element on the evaluation stack and pushes it onto the top.
 
 Pushes the value of a given variable (local or global) onto the top of the evaluation stack.
 
+## PUSH_VARIABLE_POINTER_VALUE
+
+`PUSH_VARIABLE_POINTER_VALUE uint variableNameHash`
+
+Pushes the value of the variable which is pointer to on the evaluation stack.
+The ci value is the flag - 1.
+
 ## VISIT
 
 ``VISIT``
@@ -295,6 +308,7 @@ NEGATE
 LIST_COUNT
 LIST_MIN
 LIST_MAX
+READ_COUNT_VAR reads cont of container pointet to by var on stack
 lrnd
 LIST_ALL
 LIST_INVERT
