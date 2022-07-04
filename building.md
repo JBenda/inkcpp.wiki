@@ -19,13 +19,37 @@ If you are interested in a debug build von inkcpp you can set `-DCMAKE_BUILD_TYP
 The components are:
 
 <dl>
-<dt>`lib`</dt>
-<dd>contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
-  this component supports cmake `find_package` command, for a example see [this example](#cmake-example).</dd>
-<dt>`cl`</dt>
-<dd>contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.</dd>
-<dt>`unreal`</dt>
-<dd>contains folder structure to include inkcpp in a Unreal project.</dd>
+<dt>
+
+`lib`
+
+</dt>
+<dd>
+
+contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
+  this component supports cmake `find_package` command, for a example see [this example](#cmake-example).
+  
+</dd>
+<dt>
+
+`cl`
+
+</dt>
+<dd>
+
+contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.
+
+</dd>
+<dt>
+
+`unreal`
+
+</dt>
+<dd>
+
+contains folder structure to include inkcpp in a Unreal project.
+
+</dd>
 <dl>
 
 ## cmake example ##
