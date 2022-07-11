@@ -78,6 +78,7 @@ runner myRunner = myInk->new_runner();
 snapshot* snap = myRunner->create_snapshot();
 
 runner myRunnerAgain = myInk->new_runner_from_snapshot(*snap);
+// bind functions: myRunnerAgain->bind("add", [](int a, int b)->int{ return a + b; })
 ```
 
 If you have multiple runners for one globals you must reconstruct them step wise:
@@ -91,9 +92,12 @@ snapshot* snap = vars.create_snapshot();
 global new_vars = myInk->new_globals_from_snapshot(*snap);
 runner* new_runners = new runners[snap.num_runners()];
 for(size_t i = 0; i < snap.num_runners(); ++i) {
-	new_runners = myInk->new_runner_from_snapshot(*snap, new_vars, i);
+	new_runners[i] = myInk->new_runner_from_snapshot(*snap, new_vars, i);
+	// bind functions
 }
 ```
+
+**Note:** functions must bind after loading a snapshot!
 
 **Note:** The snapshot only contains data of the current state, therefore to load a snapshot the original story file must be available.
 
