@@ -69,6 +69,34 @@ There is no limit to the number of global variable stores you can create from a 
 
 **Note:** One of the project goals is to have the global variable store object multi-thread safe so each runner could foreseeably run in its own CPU thread, but this hasn't been done yet.
 
+# Save and Load
+
+It is possible to create snapshots of you story, and restore with them the state. A snapshot contains the globals and all connected runners. For a simple one runner per global state the usage looks like this:
+
+```cpp
+runner myRunner = myInk->new_runner();
+snapshot* snap = myRunner->create_snapshot();
+
+runner myRunnerAgain = myInk->new_runner_from_snapshot(*snap);
+```
+
+If you have multiple runners for one globals you must reconstruct them step wise:
+
+```cpp
+global vars = ...;
+runner* runners = ...;
+
+snapshot* snap = vars.create_snapshot();
+
+global new_vars = myInk->new_globals_from_snapshot(*snap);
+runner* new_runners = new runners[snap.num_runners()];
+for(size_t i = 0; i < snap.num_runners(); ++i) {
+	new_runners = myInk->new_runner_from_snapshot(*snap, new_vars, i);
+}
+```
+
+**Note:** The snapshot only contains data of the current state, therefore to load a snapshot the original story file must be available.
+
 # Garbage Collection
 
 Runners and Global Variable Stores are both created as a kind of shared pointer that is managed by the story object. There is no need to delete runners or stores and they can be passed around as pointers safely. As soon as the last copy of runner is destroyed, the runner itself will automatically be cleaned up. Similarly, as soon as the last instance of a global variable store is destroyed, and all runners using it are destroyed, it's automatically cleaned up.
