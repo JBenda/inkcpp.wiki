@@ -69,6 +69,18 @@ There is no limit to the number of global variable stores you can create from a 
 
 **Note:** One of the project goals is to have the global variable store object multi-thread safe so each runner could foreseeably run in its own CPU thread, but this hasn't been done yet.
 
+# external functions
+
+External functions must be bind to each runner (who should use it) with `.bind(name, function)`.
+If you want a fail save or dummy implementations without binding, add a function with the same name and same arguments in you story script
+```ink
+EXTERNAL sqrt(x)
+// fallback if sqrt is not bind when executed
+=== function sqrt(x) ===
+// can return explicit error or a dummy value to simulate the result
+~ return -1
+```
+
 # Save and Load
 
 It is possible to create snapshots of you story, and restore with them the state. A snapshot contains the globals and all connected runners. For a simple one runner per global state the usage looks like this:
