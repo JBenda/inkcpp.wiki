@@ -255,9 +255,23 @@ The following instructions deal with the string stack, a special stack for appen
 
 Puts the runner into "string mode". Any output or value commands will start appending to a new dynamically created string instead of to the game's output.
 
+## END_STR
+
 ``END_STR``
 
 End "string mode". A new value with all the outputted values since ``START_STR`` is pushed onto the top of the evaluation stack.
+
+## START_TAG
+
+``START_TAG``
+
+Puts the runner into "tag mode". Any output or value commands will start appending to a new dynamically created string instead of to the game's output.
+
+## END_TAG
+
+``END_TAG``
+
+Ends the "tag mode". A new value with all outputted values since ``START_TAG`` is stored in the tag list.
 
 # Choice Commands
 
