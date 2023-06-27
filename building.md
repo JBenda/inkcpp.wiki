@@ -97,11 +97,11 @@ target_link_libraries(main inkcpp inkcpp_compiler)
 
 **main.cpp**
 ```cpp
-#include <inkcpp/system.h>
-#include <inkcpp/choice.h>
-#include <inkcpp/runner.h>
-#include <inkcpp/story.h>
-#include <inkcpp/compiler.h>
+#include <ink/system.h>
+#include <ink/choice.h>
+#include <ink/runner.h>
+#include <ink/story.h>
+#include <ink/compiler.h>
 
 #include <iostream>
 
