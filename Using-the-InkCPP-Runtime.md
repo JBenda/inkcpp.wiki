@@ -67,6 +67,10 @@ runner secondRunner = myInk->create_runner(variables);
 
 There is no limit to the number of global variable stores you can create from a single story, and each runner created by that story can use any valid global variable store created by that story.
 
+To access and modify global variables you can use the  `variables->set<...>(...)` and `variables->get<...>(...)`. Further callbacks can be used to observe a variable.
+A callback function passed to `variables->observe(callback)` can have 0, 1 or 2 arguments. It than is called with no value, the new value or the new value and a optional old value.
+Further should be noted that the observer is also called when bind with the current value of the variable.
+
 **Note:** One of the project goals is to have the global variable store object multi-thread safe so each runner could foreseeably run in its own CPU thread, but this hasn't been done yet.
 
 # external functions
