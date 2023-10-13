@@ -29,7 +29,7 @@ Instructions:
 
 1. create an unreal project and close it
 2. not down path to unreal project (PATH/TO/UNERAL_PROJECT) e.g. D:\Dokumente\Unreal Projects\InkDemo
-3. `git clone --branch feature/Unreal_fixes https://github.com/JBenda/inkcpp.git`
+3. `git clone https://github.com/JBenda/inkcpp.git`
 4. `cd inkcpp`
 5. `mkdir build`
 6. `mkdir plugin`
