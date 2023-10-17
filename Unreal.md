@@ -1,13 +1,13 @@
 # Unreal
 
-## General Informations
+## General Information
 
-For the usage in Unreal a plugin is provided which allows including ink json files as assets.
+For the usage in Unreal a plugin is provided which allows including ink JSON files as assets.
 
-Its provides the following objects:
+It provides the following objects:
 
 * AInkRunner: loading a story and managed threads
-* UInkThread: can be started by connecting to a story. Has different Events which can be triggert, most important:
+* UInkThread: can be started by connecting to a story. Has different Events which can be triggered, most important:
 	* OnLine(FString line, const TArray<FString>& tags):
 		a line of story output was generated
 		attention: tags are collected until a choice is taken, then cleared
@@ -15,13 +15,13 @@ Its provides the following objects:
 	* OnChoice(const TArray<UChoice*>& choices):
 		a choice is to be taken, this are the options.
 	* PickChoice(int index): select a choice 
-* InkSnapshot: can be created with `Snapshot()` and loaded with `LoadSnapshot(<InkSnapshot>)` for more details visit the inkcpp page
+* InkSnapshot: can be created with `Snapshot()` and loaded with `LoadSnapshot(<InkSnapshot>)` for more details, visit the inkcpp page
 * UChoice: a choice to select
 	* GetIndex() get index for PickChoice
 	* GetText() get text contained in the choice
 	* GetTags() get tags attached to choice
-* FInkVar: because the plugin must be compiled without knowlagde of the usage, template decution is no way to
-	for determining external function arguments. Therfore all external functions must take FInkVars, which then can be queryied what kind of type they include, and this type can be readed.
+* FInkVar: because the plugin must be compiled without knowledge of the usage, template decution is no way to
+	for determining external function arguments. Therefore all external functions must take FInkVars, which then can be queried what kind of type they include, and this type can be read.
 
 ## Building
 
@@ -49,4 +49,5 @@ Instructions:
 	* to create a InkAsset import a `.ink`. file or an inklecate compiled `.json` ← we will probably not in future keep high priority on json imports ...
 
 A Record of the terminal side of the build process can be found [here](https://asciinema.org/a/516830)
-[Example Data](https://cloud.julian-benda.de/index.php/s/5Rimb4kB6znD6f7)
+
+The Data can be found here: [Example Data](https://cloud.julian-benda.de/index.php/s/cRMBGBWbHPCcdwb)
