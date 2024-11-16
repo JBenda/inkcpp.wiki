@@ -1,6 +1,6 @@
 ## Build and Installation ##
 
-The project uses cmake and can therefore be build with 
+The project uses cmake and can therefore be built with 
 
 ```
 mkdir build
@@ -11,10 +11,10 @@ cmake --build . --config Release
 cmake --install . --component <component-name e.g. lib>
 ```
 
-After this you can use `cpack` to create zip-archives for the different components of that project.
+After this, you can use `cpack` to create zip-archives for the different components of that project.
 It is also possible to install a component with `cmake --install . --component <component-name e.g. lib>`
 
-If you are interested in a debug build von inkcpp you can set `-DCMAKE_BUILD_TYPE=Debug` instead, and build with `cmake --build . --config Debug` which will produce the debug version.
+If you are interested in a debug-build of inkcpp you can set `-DCMAKE_BUILD_TYPE=Debug` instead, and build with `cmake --build . --config Debug` which will produce the debug version.
 
 The components are:
 
@@ -26,8 +26,8 @@ The components are:
 </dt>
 <dd>
 
-contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
-  this component supports cmake `find_package` command, for a example see [this example](#cmake-example).
+Contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to use it in a C++ project
+  this component supports cmake `find_package` command, for an example see [this example](#cmake-example).
   
 </dd>
 <dt>
@@ -37,7 +37,7 @@ contains the `inkcpp` and `inkcpp_compiler` libraries and header files needed to
 </dt>
 <dd>
 
-contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.
+Contains `inkcpp_cl` the inkcpp command line client, for example to compile the ink binaries.
 
 </dd>
 <dt>
@@ -47,10 +47,12 @@ contains `inkcpp_cl` the inkcpp command line client, for example to compile the 
 </dt>
 <dd>
 
-contains folder structure to include inkcpp in a Unreal project.
+Contains folder structure to include inkcpp in an Unreal project.
 
 </dd>
 <dl>
+
+A complete list of all cmake flags can be found [here](https://jbenda.github.io/inkcpp/html/index.html#cmake_flags).
 
 ## cmake example ##
 
@@ -67,7 +69,7 @@ cd ..
 ./build/main
 ```
 
-Path for the executable may depends on your build system.
+The Path for the executable may depend on your build system.
 
 **test.ink**
 ```ink
