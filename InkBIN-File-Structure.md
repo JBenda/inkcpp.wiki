@@ -16,6 +16,15 @@ All integers, signed and unsigned, are stored in 4-byte. All floating point numb
 
 In order, the binary file contains...
 
+## Endian Indicator
+
+```
+uint16_t 0x0001
+```
+
+A two byte indicator for endianness of the platform.
+If the value differs from 0x0001 (e.g. 0x0100) the endian of the `.bin` file is different and should not be used.
+
 ## Ink Version
 
 ```
