@@ -37,10 +37,10 @@ runner firstRunner = myInk->create_runner();
 runner secondRunner = myInk->create_runner();
 
 // Start the first runner at the start of the story
-firstRunner->move_to("story.start");
+firstRunner->move_to(ink::hash_string("story.start"));
 
 // Have the second runner be executing an ambient conversation between two NPCs
-secondRunner->move_to("tavern.ambient");
+secondRunner->move_to(ink::hash_string("tavern.ambient"));
 
 // Each can be executed independently of the other
 std::cout << "First story line: " << firstRunner->getline();
